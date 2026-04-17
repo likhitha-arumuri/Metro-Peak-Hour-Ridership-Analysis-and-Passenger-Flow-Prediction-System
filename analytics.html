@@ -1,0 +1,41 @@
+{% extends "dashboard/base.html" %}
+{% block content %}
+<div class="glass-card">
+    <h2>Trip Frequency & Peak Forecasting</h2>
+    <p>Calculated Peak Threshold: <span style="color:#00ff88; font-weight:bold;">{{ threshold_val }}</span></p>
+    <div style="margin-bottom: 20px;">
+        <button onclick="updateChart('wk')" style="background:#00d2ff; border:none; padding:8px 20px; border-radius:5px; cursor:pointer;">Weekday</button>
+        <button onclick="updateChart('we')" style="background:#ffcc00; border:none; padding:8px 20px; border-radius:5px; cursor:pointer;">Weekend</button>
+    </div>
+    <div style="height: 400px;"><canvas id="peakChart"></canvas></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('peakChart').getContext('2d');
+    const wkData = {{ wk_counts|safe }};
+    const weData = {{ we_counts|safe }};
+    const labels = {{ wk_labels|safe }};
+
+    let myChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Trips per Hour',
+                data: wkData,
+                borderColor: '#00d2ff',
+                backgroundColor: 'rgba(0, 210, 255, 0.1)',
+                fill: true, tension: 0.4
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { ticks: { color: '#fff' } }, x: { ticks: { color: '#fff' } } } }
+    });
+
+    function updateChart(type) {
+        myChart.data.datasets[0].data = (type === 'wk') ? wkData : weData;
+        myChart.data.datasets[0].borderColor = (type === 'wk') ? '#00d2ff' : '#ffcc00';
+        myChart.update();
+    }
+</script>
+{% endblock %}

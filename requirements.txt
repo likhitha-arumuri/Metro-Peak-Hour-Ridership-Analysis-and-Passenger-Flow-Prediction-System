@@ -1,0 +1,19 @@
+# Web Framework
+django>=4.2.0
+
+# Data Manipulation & GTFS Parsing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Machine Learning for Comparative Analysis
+scikit-learn>=1.2.0
+
+# Visualization for Dashboards & Reports
+matplotlib>=3.7.0
+plotly>=5.13.0
+
+# GIS/Mapping (L&T Metro Style)
+folium>=0.14.0
+
+# Utilities
+python-dateutil>=2.8.2

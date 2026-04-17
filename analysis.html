@@ -1,0 +1,14 @@
+{% include "dashboard/base.html" %}
+<div class="glass-card">
+    <h2>Peak Hour Frequency Forecasting</h2>
+    <div class="btn-group">
+        <button onclick="updateChart('wk')">Weekday</button>
+        <button onclick="updateChart('we')">Weekend</button>
+    </div>
+    <canvas id="analyticsChart" style="height: 400px;"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Logic for your line chart from previous steps goes here...
+</script>

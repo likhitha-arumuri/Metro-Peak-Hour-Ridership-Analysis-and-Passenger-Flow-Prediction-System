@@ -1,0 +1,35 @@
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<div class="glass-card">
+    <h2>Station Network Heatmap</h2>
+    <p>Visualizing Metro station density and spatial distribution.</p>
+    <div id="map" style="height: 600px; border-radius: 12px; border: 1px solid rgba(0, 210, 255, 0.5);"></div>
+</div>
+
+<script>
+    // Initialize map centered on Kochi
+    const map = L.map('map').setView([9.9937, 76.3570], 12); 
+
+    // Use a dark-themed tile layer to match your UI
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Get station data passed from Django view
+    const stations = {{ stations|safe }};
+
+    stations.forEach(s => {
+        // Create a glowing circle marker for each station
+        L.circleMarker([s.stop_lat, s.stop_lon], {
+            color: '#00d2ff',
+            fillColor: '#00d2ff',
+            fillOpacity: 0.6,
+            radius: 8
+        }).addTo(map).bindPopup(`<b>Station:</b> ${s.stop_name}`);
+    });
+</script>
+{% endblock %}

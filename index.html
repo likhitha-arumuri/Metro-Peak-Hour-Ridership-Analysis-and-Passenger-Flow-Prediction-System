@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KMRL | Home</title>
+    <style>
+        body { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url("{% static 'metro_bg.jpg' %}") no-repeat center center fixed; background-size: cover; color: white; font-family: sans-serif; padding: 20px; }
+        .nav { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 15px; border-radius: 10px; display: flex; gap: 25px; margin-bottom: 30px; border: 1px solid rgba(255,255,255,0.2); }
+        .nav a { color: #00d2ff; text-decoration: none; font-weight: bold; }
+        .glass-card { background: rgba(0,0,0,0.6); backdrop-filter: blur(15px); border: 1px solid rgba(0,210,255,0.3); border-radius: 15px; padding: 40px; text-align: center; }
+        .arrival-box { font-size: 48px; color: #00ff88; margin: 20px 0; text-shadow: 0 0 20px rgba(0,255,136,0.5); }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="{% url 'home' %}">🏠 HOME</a>
+        <a href="{% url 'analytics' %}">📊 ANALYTICS</a>
+        <a href="{% url 'map_page' %}">🗺️ NETWORK MAP</a>
+    </div>
+
+    <div class="glass-card">
+        <img src="{% static 'logo.png' %}" style="height: 80px; margin-bottom: 20px;">
+        <h1> Metro Intelligent System</h1>
+        <p>Current Scheduled Arrival At Next Station:</p>
+        <div class="arrival-box">{{ next_train }}</div>
+        <p>Developer: {{ student_name }}</p>
+    </div>
+</body>
+</html>
